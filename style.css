@@ -1,26 +1,28 @@
-*{
+* {
     margin: 0px;
     padding: 0px;
     font-family: Avenir, sans-serif;
 }
-
-nav{
+nav {
     width: 100%;
     margin: 0px auto;
     position: sticky;
     top: 0px;
+    background: linear-gradient(145deg, #0f1c2e, #1a2f4d);
+    z-index: 1000;
 }
-
-nav ul{
+nav ul {
     list-style-type: none;
+    display: flex;
+    justify-content: center;
+    gap: 200px;
+    padding: 0;
+    margin: 0;
 }
-
 nav {
-  height: 60px; /* hauteur fixe */
-  line-height: 60px; /* aligne verticalement le texte */
+    height: 60px;
+    line-height: 60px;
 }
-
-
 nav li a {
     display: inline-block;
     padding: 10px 20px;
@@ -32,91 +34,72 @@ nav li a {
     box-shadow: 0 0 10px #00bfff55;
     transition: 0.3s;
 }
-
 nav li a:hover {
     background: #00bfff;
     color: #0a0a0a;
     box-shadow: 0 0 20px #00bfff;
 }
-
-nav ul {
-  display: flex;
-  justify-content: center; /* centre les boutons */
-  gap: 200px;               /* espace entre chaque bouton */
-  padding: 0;
-  margin: 0;
-  list-style: none;
+.menu-toggle {
+    display: none;
 }
-
-
 .nav-link:hover {
     background: #00bfff;
     color: #0a0a0a;
     box-shadow: 0 0 20px #00bfff;
     transform: scale(1.05);
 }
-
-
 .navbar {
-  background: #00bfff;
-  color: #0a0a0a;
-  box-shadow: 0 0 20px #00bfff;
-  transform: scale(1.05);
+    background: #00bfff;
+    color: #0a0a0a;
+    box-shadow: 0 0 20px #00bfff;
+    transform: scale(1.05);
 }
-
-
 .conteneur {
-  margin: 0px 20px;
-  height: 1500px;
-  padding-top: 60px; /* espace pour le bandeau */
+    margin: 0px 20px;
+    height: 1500px;
+    padding-top: 60px;
 }
-
 .titre-page {
     text-align: center;
     font-size: 40px;
     font-weight: bold;
     color: white;
     margin: 20px 0 10px 0;
-    background-color: rgba(0, 0, 0, 0.4); /* fond semi-transparent */
+    background-color: rgba(0, 0, 0, 0.4);
     padding: 10px 0;
 }
-
 .phrase-centrale {
-  text-align: center;           
-  color: white;                 
-  font-size: 20px;              
-  margin: 40px auto;            
-  background-color: rgba(0, 0, 0, 0.4); 
-  padding: 10px 20px;           
-  max-width: 900px;
-  border-radius: 8px;           
+    text-align: center;
+    color: white;
+    font-size: 20px;
+    margin: 40px auto;
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 10px 20px;
+    max-width: 900px;
+    border-radius: 8px;
 }
-
 .Article {
-  text-align: center;           
-  color: rgb(255, 255, 255);                 
-  font-size: 20px;              
-  margin: 40px auto;            
-  background-color: rgba(0, 0, 0, 0.4);
-  padding: 10px 20px;           
-  max-width: 900px; /* limite propre */
-  border-radius: 8px;           
+    text-align: center;
+    color: rgb(255, 255, 255);
+    font-size: 20px;
+    margin: 40px auto;
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 10px 20px;
+    max-width: 900px;
+    border-radius: 8px;
 }
-
 body {
-  margin: 0;
-  padding: 0;
-  background-image: url("Environmentart-sru-04_1920.webp"); 
-  background-size: cover;       
-  background-position: center;  
-  background-repeat: no-repeat;
-  overflow-x: hidden; 
+    margin: 0;
+    padding: 0;
+    background-image: url("Environmentart-sru-04_1920.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow-x: hidden;
 }
-
 body, html {
     overflow-x: hidden;
 }
-
 .article-section {
     display: flex;
     width: 80%;
@@ -125,24 +108,20 @@ body, html {
     padding: 20px;
     border-radius: 8px;
 }
-
 .article-image img {
-    width: 150px;      /* image plus petite */
+    width: 150px;
     height: auto;
     margin-right: 20px;
     border-radius: 5px;
 }
-
 .article-texte h2 {
     margin-top: 0;
     color: #c89b3c;
 }
-
 .article-texte p {
-    color: #ffffff;    /* texte bien blanc */
+    color: #ffffff;
     line-height: 1.4;
 }
-
 .footer-bts {
     background-color: #1a1a1a;
     padding: 30px;
@@ -152,29 +131,105 @@ body, html {
     margin: 40px auto 0 auto;
     border-radius: 8px;
 }
-
 .footer-colonne h3 {
     color: #c89b3c;
     margin-bottom: 10px;
     font-size: 1.1rem;
 }
-
 .footer-colonne ul {
     list-style: none;
     padding: 0;
     margin: 0;
 }
-
 .footer-colonne ul li {
     margin-bottom: 6px;
 }
-
 .footer-colonne ul li a {
     color: white;
     text-decoration: none;
     font-size: 0.95rem;
 }
-
 .footer-colonne ul li a:hover {
     text-decoration: underline;
+}
+
+/* ===== MEDIA QUERIES MOBILE ===== */
+@media (max-width: 768px) {
+
+    /* Bouton hamburger */
+    .menu-toggle {
+        display: block;
+        background: none;
+        border: 2px solid #4ee4ff;
+        color: #4ee4ff;
+        font-size: 18px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin: 10px auto;
+        width: fit-content;
+    }
+
+    /* Nav en hauteur auto */
+    nav {
+        height: auto;
+        line-height: normal;
+        padding: 10px 0;
+    }
+
+    /* Menu caché par défaut, visible quand .open */
+    nav ul {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+    }
+
+    nav ul.open {
+        display: flex;
+    }
+
+    nav li a {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+
+    /* Titre */
+    .titre-page {
+        font-size: 26px;
+    }
+
+    /* Textes */
+    .phrase-centrale,
+    .Article {
+        font-size: 15px;
+        margin: 20px auto;
+        padding: 10px 15px;
+    }
+
+    /* Article Aatrox */
+    .article-section {
+        flex-direction: column;
+        align-items: center;
+        width: 90%;
+        text-align: center;
+    }
+
+    .article-image img {
+        width: 120px;
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+
+    /* Footer */
+    .footer-bts {
+        flex-direction: column;
+        width: 90%;
+        gap: 20px;
+    }
+
+    .footer-colonne {
+        text-align: center;
+    }
 }
